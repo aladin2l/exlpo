@@ -1,0 +1,13 @@
+CACHE MANIFEST
+# 14.05 (rev 5)
+
+./
+index.html
+rpc_worker.js
+goldhen.bin
+logo_raw.png
+netlify-hud.js
+Cache.manifest
+cache.html
+NETWORK:
+*
