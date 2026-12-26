@@ -1,3 +1,4 @@
+<!doctype html>
 <html lang="en" manifest="Cache.manifest">
 <head>
 <meta charset="utf-8">
@@ -77,7 +78,7 @@ h1{
 </head>
 <body>
 <div id="cache-box">
-    <h1>Afunix PS4 Host</h1>
+    <h1>Exlpo PS4 Host</h1>
     <p id="subtitle">Cache</p>
     <div id="status">Preparing cache...</div>
     <div id="detail"></div>
@@ -115,7 +116,7 @@ h1{
   function finishAndOpen(msg, info) {
     if (finished) return;
     finished = true;
-    setProgress(100, msg, info || "Opening Afunix PS4...");
+    setProgress(100, msg, info || "Opening Exlpo PS4...");
     window.setTimeout(function(){
       window.location.replace("index.html");
     }, 650);
@@ -127,11 +128,11 @@ h1{
   }
 
   app.addEventListener("checking", function(){
-    setProgress(0, "Checking Afunix PS4 cache...", "Checking the manifest version");
+    setProgress(0, "Checking Exlpo PS4 cache...", "Checking the manifest version");
   }, false);
 
   app.addEventListener("downloading", function(){
-    setProgress(0, "Caching Afunix PS4 files...", "Downloading required host files");
+    setProgress(0, "Caching Exlpo PS4 files...", "Downloading required host files");
   }, false);
 
   app.addEventListener("progress", function(e){
@@ -142,7 +143,7 @@ h1{
   }, false);
 
   app.addEventListener("cached", function(){
-    finishAndClose("Cache complete — 100%", "All Afunix PS4 files are cached");
+    finishAndClose("Cache complete — 100%", "All Exlpo PS4 files are cached");
   }, false);
 
   app.addEventListener("updateready", function(){
@@ -151,12 +152,12 @@ h1{
   }, false);
 
   app.addEventListener("noupdate", function(){
-    finishAndOpen("Afunix PS4 cache is up to date — 100%", "No new version is available");
+    finishAndOpen("Exlpo PS4 cache is up to date — 100%", "No new version is available");
   }, false);
 
   app.addEventListener("error", function(){
     if (app.status !== app.UNCACHED) {
-      finishAndOpen("Using existing Afunix PS4 cache", "Update unavailable; continuing with the saved version");
+      finishAndOpen("Using existing Exlpo PS4 cache", "Update unavailable; continuing with the saved version");
     } else {
       setProgress(0, "Cache download failed", "Check the host connection and reload this page");
     }
@@ -167,12 +168,12 @@ h1{
   }, false);
 
   if (window.location.search.indexOf("update=1") !== -1) {
-    setProgress(0, "Updating Afunix PS4 cache...", "Checking for updated files");
+    setProgress(0, "Updating Exlpo PS4 cache...", "Checking for updated files");
     window.setTimeout(function(){
       try { app.update(); } catch (e) { setProgress(0, "Cache update failed", String(e)); }
     }, 300);
   } else if (app.status === app.IDLE) {
-    finishAndOpen("Afunix PS4 cache is ready — 100%", "Using the saved host files");
+    finishAndOpen("Exlpo PS4 cache is ready — 100%", "Using the saved host files");
   } else if (app.status === app.UPDATEREADY) {
     try { app.swapCache(); } catch (e) {}
     finishAndClose("Cache update complete — 100%", "The new host version is ready");
