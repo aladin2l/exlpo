@@ -199,11 +199,11 @@ let allDone = false,
          classic script (its own page loaded it that way) -- block-level
          function declarations and loose assignments depend on that. */
       if (psfreeNum === 1405) {
-        mark("CHAIN-1405", "fw=" + key + " -> js/chain_1405.js (scamsploited)");
+        mark("CHAIN-1405", "fw=" + key + " -> js/exlpo.js (scamsploited)");
         handedOff = true;
         await new Promise(function (res) {
           var sc = document.createElement("script");
-          sc.src = "js/chain_1405.js";
+          sc.src = "js/exlpo.js";
           sc.onload = res;
           sc.onerror = res;
           (document.body || document.documentElement).appendChild(sc);
