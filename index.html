@@ -1,400 +1,69 @@
 <!doctype html>
-<html lang="en" manifest="Cache.manifest">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PS4 Ormoc Jailbreaker</title>
-<script>
-  if (window.applicationCache && window.applicationCache.status === window.applicationCache.UNCACHED) {
-    window.location.replace("cache.html");
-  }
-</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PS4 Ormoc Jailbreaker</title>
 
 <style>
-  *, *::before, *::after {
-    -webkit-box-sizing: border-box;
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  html, body {
-    height: 100vh;
-    width: 100vw;
-    overflow: hidden;
-    background: #06080d;
-    background: -webkit-radial-gradient(50% 25%, circle, #101829 0%, #06080d 75%, #020305 100%);
-    background: radial-gradient(circle at 50% 25%, #101829 0%, #06080d 75%, #020305 100%);
-    color: #f1f5f9;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-flex-direction: column;
-    flex-direction: column;
-    -webkit-align-items: center;
-    align-items: center;
-    -webkit-justify-content: center;
-    justify-content: center;
-    padding: 12px 0;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .brand-logo {
-    display: -webkit-flex;
-    display: flex;
-    -webkit-align-items: center;
-    align-items: center;
-    -webkit-justify-content: center;
-    justify-content: center;
-    -webkit-flex-shrink: 0;
-    flex-shrink: 0;
-    margin-bottom: 8px;
-  }
-
-  .brand-logo img {
-    width: 150px;
-    height: 44px;
-    object-fit: contain;
-  }
-
-  #Header {
-    text-align: center;
-    margin-bottom: 12px;
-    padding: 0 16px;
-    -webkit-flex-shrink: 0;
-    flex-shrink: 0;
-  }
-
-  #Header h1 {
-    font-size: 36px;
-    font-weight: 900;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #f8fafc;
-    text-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
-    line-height: 1.15;
-  }
-
-  /* Transparent Card Locked to Fit PS4 Browser */
-  #card {
-    width: 92%;
-    max-width: 540px;
-    height: 330px;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-flex-direction: column;
-    flex-direction: column;
-    position: relative;
-    -webkit-flex-shrink: 0;
-    flex-shrink: 0;
-    margin-bottom: 14px;
-  }
-
-  #brand {
-    display: -webkit-flex;
-    display: flex;
-    -webkit-align-items: center;
-    align-items: center;
-    -webkit-justify-content: space-between;
-    justify-content: space-between;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #94a3b8;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    width: 100%;
-    -webkit-flex-shrink: 0;
-    flex-shrink: 0;
-  }
-
-  .brand-left {
-    display: -webkit-flex;
-    display: flex;
-    -webkit-align-items: center;
-    align-items: center;
-  }
-
-  .brand-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    margin-right: 10px;
-    background: #0070d1;
-    box-shadow: 0 0 12px #0070d1;
-    -webkit-animation: pulse 2s infinite ease-in-out;
-    animation: pulse 2s infinite ease-in-out;
-  }
-
-  .stage {
-    -webkit-flex: 1;
-    flex: 1;
-    position: relative;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-flex-direction: column;
-    flex-direction: column;
-    -webkit-align-items: center;
-    align-items: center;
-    -webkit-justify-content: center;
-    justify-content: center;
-    padding: 12px 0 0;
-    width: 100%;
-    min-height: 0;
-    background: transparent !important;
-  }
-
-  /* Log Text at the Top, Filling the Full Area */
-  #wrap {
-    width: 100%;
-    height: 100%;
-    -webkit-flex: 1;
-    flex: 1;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-flex-direction: column;
-    flex-direction: column;
-    min-height: 0;
-  }
-
-  #state {
-    display: block;
-    text-align: center;
-    font-size: 12px;
-    font-weight: 700;
-    color: #38bdf8;
-    margin-bottom: 8px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    min-height: 18px;
-    -webkit-flex-shrink: 0;
-    flex-shrink: 0;
-  }
-
-  #out {
-    display: block;
-    white-space: pre-wrap;
-    word-break: break-word;
-    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
-    font-size: 12px;
-    line-height: 1.5;
-    background: transparent !important;
-    border: none !important;
-    padding: 8px 12px;
-    -webkit-flex: 1;
-    flex: 1;
-    overflow-y: auto;
-    color: #cbd5e1;
-  }
-
-  /* Spinner Floating Dead-Center (PS4 WebKit Safe Margin Centering) */
-  .spinner-box {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 56px;
-    height: 56px;
-    margin: -28px 0 0 -28px;
-    z-index: 10;
-    pointer-events: none;
-    background: transparent !important;
-  }
-
-  .spinner {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    border: 4px solid rgba(56, 189, 248, 0.2);
-    border-top-color: #38bdf8;
-    border-right-color: #0070d1;
-    box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
-    background: transparent !important;
-    -webkit-animation: spin 0.9s linear infinite;
-    animation: spin 0.9s linear infinite;
-  }
-
-  #msg {
-    display: none;
-    text-align: center;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #ef4444;
-    background: rgba(239, 68, 68, 0.1);
-    border: 1px solid rgba(239, 68, 68, 0.25);
-    padding: 18px 24px;
-    border-radius: 14px;
-    text-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
-    -webkit-animation: fadeUp 0.35s ease both;
-    animation: fadeUp 0.35s ease both;
-    width: 100%;
-  }
-
-  #success {
-    display: none;
-    -webkit-flex-direction: column;
-    flex-direction: column;
-    -webkit-align-items: center;
-    align-items: center;
-    -webkit-justify-content: center;
-    justify-content: center;
-    text-align: center;
-    height: 100%;
-    width: 100%;
-  }
-
-  #success-check {
-    width: 72px;
-    height: 72px;
-    margin-bottom: 14px;
-    border-radius: 50%;
-    background: -webkit-linear-gradient(315deg, #10b981 0%, #059669 100%);
-    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-    box-shadow: 0 0 28px rgba(16, 185, 129, 0.45);
-    display: -webkit-flex;
-    display: flex;
-    -webkit-align-items: center;
-    align-items: center;
-    -webkit-justify-content: center;
-    justify-content: center;
-    -webkit-animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
-    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
-  }
-
-  #success-check svg {
-    width: 36px;
-    height: 36px;
-    stroke: #ffffff;
-    stroke-width: 3.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    fill: none;
-  }
-
-  #success-label {
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #10b981;
-    text-shadow: 0 0 16px rgba(16, 185, 129, 0.35);
-    -webkit-animation: fadeUp 0.4s ease 0.15s both;
-    animation: fadeUp 0.4s ease 0.15s both;
-  }
-
-  /* Locked Notice Text — Never Moves */
-  #msgs {
-    width: 100%;
-    height: 32px;
-    line-height: 32px;
-    text-align: center;
-    font-size: 20px;
-    font-weight: 700;
-    color: #f8fafc;
-    white-space: nowrap;
-    overflow: hidden;
-    -webkit-flex-shrink: 0;
-    flex-shrink: 0;
-    margin-top: 8px;
-  }
-
-  /* Hide spinner and log console on done/fail */
-  body.done .spinner-box,
-  body.fail .spinner-box,
-  body.done #wrap,
-  body.fail #wrap {
-    display: none !important;
-  }
-
-  body.done .brand-dot {
-    background: #10b981;
-    box-shadow: 0 0 12px #10b981;
-  }
-
-  body.fail .brand-dot {
-    background: #ef4444;
-    box-shadow: 0 0 12px #ef4444;
-  }
-
-  body.done #success {
-    display: -webkit-flex !important;
-    display: flex !important;
-  }
-
-  body.fail #msg {
-    display: block !important;
-  }
-
-  /* Keep exact same card size even in ?log=1 mode */
-  body.log #card {
-    max-width: 540px;
-    height: 330px;
-  }
-
-  .ok { color: #10b981; }
-  .bad { color: #ef4444; }
-  .warn { color: #f59e0b; }
-
-  code {
-    color: #38bdf8;
-    background: rgba(56, 189, 248, 0.12);
-    padding: 2px 6px;
-    border-radius: 4px;
-  }
-
-  @-webkit-keyframes spin {
-    to { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
-  }
-  @keyframes spin {
-    to { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
-  }
-
-  @-webkit-keyframes popIn {
-    0% { -webkit-transform: scale(0); transform: scale(0); opacity: 0; }
-    100% { -webkit-transform: scale(1); transform: scale(1); opacity: 1; }
-  }
-  @keyframes popIn {
-    0% { -webkit-transform: scale(0); transform: scale(0); opacity: 0; }
-    100% { -webkit-transform: scale(1); transform: scale(1); opacity: 1; }
-  }
-
-  @-webkit-keyframes fadeUp {
-    0% { opacity: 0; -webkit-transform: translateY(10px); transform: translateY(10px); }
-    100% { opacity: 1; -webkit-transform: translateY(0); transform: translateY(0); }
-  }
-  @keyframes fadeUp {
-    0% { opacity: 0; -webkit-transform: translateY(10px); transform: translateY(10px); }
-    100% { opacity: 1; -webkit-transform: translateY(0); transform: translateY(0); }
-  }
-
-  @-webkit-keyframes pulse {
-    0%, 100% { opacity: 1; -webkit-transform: scale(1); transform: scale(1); }
-    50% { opacity: 0.45; -webkit-transform: scale(0.85); transform: scale(0.85); }
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; -webkit-transform: scale(1); transform: scale(1); }
-    50% { opacity: 0.45; -webkit-transform: scale(0.85); transform: scale(0.85); }
-  }
-
-  footer {
-    font-size: 16px;
-    font-weight: 800;
-    color: #7fd0a0;
-    letter-spacing: 0.5px;
-    background: #11151b;
-    display: inline-block;
-    padding: 7px 16px;
-    border: 1px solid #1e2732;
-    border-radius: 20px;
-    -webkit-flex-shrink: 0;
-    flex-shrink: 0;
-  }
+*,*::before,*::after{-webkit-box-sizing:border-box;box-sizing:border-box;margin:0;padding:0}
+html,body{height:100vh;width:100vw;overflow:hidden;background:#06080d;background:-webkit-radial-gradient(50% 25%,circle,#101829 0%,#06080d 75%,#020305 100%);background:radial-gradient(circle at 50% 25%,#101829 0%,#06080d 75%,#020305 100%);color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:12px 0;-webkit-font-smoothing:antialiased}
+.brand-logo{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;-webkit-flex-shrink:0;flex-shrink:0;margin-bottom:8px}
+.brand-logo img{width:150px;height:44px;object-fit:contain}
+#Header{text-align:center;margin-bottom:12px;padding:0 16px;-webkit-flex-shrink:0;flex-shrink:0}
+#Header h1{font-size:36px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#f8fafc;text-shadow:0 0 22px rgba(56,189,248,.35);line-height:1.15}
+#card{width:92%;max-width:540px;height:330px;background:transparent!important;border:none!important;box-shadow:none!important;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;position:relative;-webkit-flex-shrink:0;flex-shrink:0;margin-bottom:14px}
+#brand{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#94a3b8;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08);width:100%;-webkit-flex-shrink:0;flex-shrink:0}
+.brand-left{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.brand-dot{width:10px;height:10px;border-radius:50%;margin-right:10px;background:#0070d1;box-shadow:0 0 12px #0070d1;-webkit-animation:pulse 2s infinite ease-in-out;animation:pulse 2s infinite ease-in-out}
+#hdr-fw{color:#38bdf8}
+#bar{height:2px;width:100%;background:rgba(255,255,255,.06);-webkit-flex-shrink:0;flex-shrink:0}
+#bar i{display:block;height:100%;width:0;background:#10b981!important;box-shadow:0 0 10px rgba(16,185,129,.6)!important;-webkit-transition:width .3s;transition:width .3s}
+#bar.bad i,#bar.ok i{background:#10b981!important;box-shadow:0 0 10px rgba(16,185,129,.6)!important}
+.stage{-webkit-flex:1;flex:1;position:relative;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:12px 0 0;width:100%;min-height:0;background:transparent!important}
+#wrap{width:100%;height:100%;-webkit-flex:1;flex:1;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;min-height:0}
+#hdr-st{display:block;text-align:center;font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:6px;letter-spacing:.12em;text-transform:uppercase;min-height:18px;-webkit-flex-shrink:0;flex-shrink:0}
+#hdr-st.ok{color:#10b981}
+#hdr-st.bad,#hdr-st.run{color:#38bdf8}
+#hdr-st.fail{color:#ef4444!important}
+#log{display:block;width:100%;max-width:520px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,Courier,monospace;font-size:13px;line-height:1.5;padding:4px 12px;color:#cbd5e1;min-height:24px;-webkit-flex-shrink:0;flex-shrink:0}
+#log *{display:inline}
+#log br{display:none}
+#log.ok{color:#10b981}
+#log.bad,#log.warn{color:#38bdf8}
+#log.fail{color:#ef4444!important}
+#log.dim{color:#64748b}
+.spinner-box{position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-14px 0 0 -28px;z-index:10;pointer-events:none;background:transparent!important}
+.spinner{width:56px;height:56px;border-radius:50%;border:4px solid rgba(56,189,248,.2)!important;border-top-color:#38bdf8!important;border-right-color:#0070d1!important;box-shadow:0 0 24px rgba(56,189,248,.35)!important;background:transparent!important;-webkit-animation:spin .9s linear infinite;animation:spin .9s linear infinite}
+#msg{display:none;text-align:center;font-size:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ef4444;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);padding:18px 24px;border-radius:14px;text-shadow:0 0 14px rgba(239,68,68,.35);-webkit-animation:fadeUp .35s ease both;animation:fadeUp .35s ease both;width:100%}
+#success{display:none;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;text-align:center;height:100%;width:100%}
+#success-check{width:72px;height:72px;margin-bottom:14px;border-radius:50%;background:-webkit-linear-gradient(315deg,#10b981 0%,#059669 100%);background:linear-gradient(135deg,#10b981 0%,#059669 100%);box-shadow:0 0 28px rgba(16,185,129,.45);display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;-webkit-animation:popIn .4s cubic-bezier(.175,.885,.32,1.275) both;animation:popIn .4s cubic-bezier(.175,.885,.32,1.275) both}
+#success-check svg{width:36px;height:36px;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#success-label{font-size:20px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#10b981;text-shadow:0 0 16px rgba(16,185,129,.35);-webkit-animation:fadeUp .4s ease .15s both;animation:fadeUp .4s ease .15s both}
+#msgs{width:100%;height:32px;line-height:32px;text-align:center;font-size:20px;font-weight:700;color:#f8fafc;white-space:nowrap;overflow:hidden;-webkit-flex-shrink:0;flex-shrink:0;margin-top:8px}
+body.done .spinner-box,body.fail .spinner-box,body.done #wrap,body.fail #wrap{display:none!important}
+body.done .brand-dot{background:#10b981;box-shadow:0 0 12px #10b981}
+body.fail .brand-dot{background:#ef4444;box-shadow:0 0 12px #ef4444}
+body.done #success{display:-webkit-flex!important;display:flex!important}
+body.fail #msg{display:block!important}
+/* Stop and keep spinner blue when #log or #hdr-st has .bad or .fail */
+#wrap:has(#log .bad) ~ .spinner-box .spinner,
+#wrap:has(#log .fail) ~ .spinner-box .spinner,
+#wrap:has(#hdr-st.bad) ~ .spinner-box .spinner,
+#wrap:has(#hdr-st.fail) ~ .spinner-box .spinner { -webkit-animation: none !important; animation: none !important; border-color: rgba(56, 189, 248, 0.25) !important; border-top-color: #38bdf8 !important; border-right-color: #0070d1 !important; box-shadow: 0 0 24px rgba(56, 189, 248, 0.35) !important; }
+footer,#foot{font-size:16px;font-weight:800;color:#7fd0a0;letter-spacing:.5px;background:#11151b;display:inline-block;padding:7px 16px;border:1px solid #1e2732;border-radius:20px;-webkit-flex-shrink:0;flex-shrink:0}
+#b,#btn-hen,#payload-select,#btn-log,#out{display:none!important}
+@-webkit-keyframes spin{to{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}
+@keyframes spin{to{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}
+@-webkit-keyframes popIn{0%{-webkit-transform:scale(0);transform:scale(0);opacity:0}100%{-webkit-transform:scale(1);transform:scale(1);opacity:1}}
+@keyframes popIn{0%{-webkit-transform:scale(0);transform:scale(0);opacity:0}100%{-webkit-transform:scale(1);transform:scale(1);opacity:1}}
+@-webkit-keyframes fadeUp{0%{opacity:0;-webkit-transform:translateY(10px);transform:translateY(10px)}100%{opacity:1;-webkit-transform:translateY(0);transform:translateY(0)}}
+@keyframes fadeUp{0%{opacity:0;-webkit-transform:translateY(10px);transform:translateY(10px)}100%{opacity:1;-webkit-transform:translateY(0);transform:translateY(0)}}
+@-webkit-keyframes pulse{0%,100%{opacity:1;-webkit-transform:scale(1);transform:scale(1)}50%{opacity:.45;-webkit-transform:scale(.85);transform:scale(.85)}}
+@keyframes pulse{0%,100%{opacity:1;-webkit-transform:scale(1);transform:scale(1)}50%{opacity:.45;-webkit-transform:scale(.85);transform:scale(.85)}}
 </style>
+
+
 </head>
 <body>
   <div class="brand-logo">
@@ -411,20 +80,25 @@
         <span class="brand-dot"></span>
         <span>PlayStation 4 WebKit &amp; Kernel Exploit Host</span>
       </div>
-      <span style="color:#38bdf8;">14.05</span>
+      <span id="hdr-fw">14.05</span>
     </div>
 
-    <div class="stage">
+    <div id="bar"><i id="fill"></i></div>
+
+        <div class="stage">
+      <div id="wrap">
+        <span id="hdr-st" class="st">READY</span>
+        <div id="log"></div>
+      </div>
+
+      <!-- Placed AFTER #wrap so CSS ~ selector can reach it -->
       <div class="spinner-box">
         <div class="spinner"></div>
       </div>
 
-      <div id="wrap">
-        <span id="state">Initializing...</span>
-        <pre id="out"></pre>
-      </div>
-
       <div id="msg">Restart your console</div>
+     
+
 
       <div id="success">
         <div id="success-check">
@@ -436,11 +110,95 @@
       </div>
     </div>
 
-    <div id="msgs">Just Wait a seconds Until GoldHEN Loaded</div>
+    <div id="msgs">Just wait a second Until GoldHEN Loaded</div>
   </div>
 
-	 <footer>Designed by FB: Aladin Fernandez Toel</footer>
-    <script type="module" src="./js/jb.js" onerror="loaderError()"></script>
-	
-  </body>
+  <footer id="foot">Created by: Aladin Fernandez Toel</footer>
+   <div id="out"></div>
+
+ <script src="main.js"></script>
+
+<script>
+(function () {
+  var logEl = document.getElementById("log");
+  var stEl = document.getElementById("hdr-st");
+  var barEl = document.getElementById("bar");
+  var fillEl = document.getElementById("fill");
+  var btn = document.getElementById("b");
+  var goldBtn = document.getElementById("btn-hen");
+  var origPlog = window.plog;
+
+  function setSt(text, cls) {
+    if (!stEl) return;
+    stEl.textContent = text;
+    if (text === "FAIL") cls = "fail";
+    stEl.className = "st" + (cls ? " " + cls : "");
+  }
+  function classFor(text) {
+    if (/FAIL/i.test(text)) return "fail";
+    if (/ERROR|THREW|MISMATCH|WRONG|MISSING|TIMEOUT|ABORT|NOMATCH|MISS\b|SKIP|NOWIN/i.test(text)) return "bad";
+    if (/RETRY|WARN|NO WIN/i.test(text)) return "warn";
+    if (/DONE|OK|PROVEN|READY|PASS|HIT|WIN|FOUND/i.test(text)) return "ok";
+    return "";
+  }
+  function addLine(text, forceCls) {
+    if (!logEl) return;
+    logEl.className = forceCls || classFor(text);
+    logEl.textContent = text;
+  }
+  function statusFor(tag, detail) {
+    var s = tag + " " + (detail || "");
+    if (tag === "X1408S-DONE") {
+      setSt("DONE", "ok");
+      if (barEl) barEl.className = "ok";
+      if (fillEl) fillEl.style.width = "100%";
+      if (goldBtn) goldBtn.textContent = "GOLDHEN // LOADED";
+      addLine("KEX  GoldHEN launched", "ok");
+      return;
+    }
+    if (/ERR|FAIL|ABORT|MISS|NOMATCH|THREW|MISMATCH/i.test(tag + " " + s)) {
+      var isRetry = /RETRY|NOWIN/.test(tag);
+      setSt(isRetry ? "RETRY" : "FAIL", isRetry ? "bad" : "fail");
+      if (barEl) barEl.className = "bad";
+      return;
+    }
+    if (/^X1408S-(IFRAME|FONT|FACE2|S1|HIT|WARM|FREED|STR|ACC|VT|CANDS|FOUND|PRE|CF|PTR|WIN|CHAIN|BUF|OFF|PATCH1|API|TEST|JSCELL|SLOTS|VER)/.test(tag)) {
+      setSt("KERNEL", "run");
+    } else if (/^X1408S-(WORKER|MC|SCAN|RIG|G-T|WENTER|DCE|GOLDFETCH|PIVOT|MAIN)/.test(tag)) {
+      setSt("KERNEL", "run");
+    } else if (/^X1408S-/.test(tag)) {
+      setSt("RUN", "run");
+    }
+  }
+
+  window.plog = function (tag, detail) {
+    try {
+      if (origPlog) origPlog(tag, detail);
+    } catch (e) {}
+    var text = String(tag || "") + (detail === undefined || detail === null || detail === "" ? "" : "  " + String(detail));
+    addLine(text);
+    try { statusFor(String(tag || ""), detail); } catch (e) {}
+  };
+
+  try {
+    window.__kexAttempt = (parseInt(sessionStorage.getItem("x1408s_try") || "0", 10) || 0) + 1;
+  } catch (e) { window.__kexAttempt = 1; }
+
+  var m = /PlayStation/.test(navigator.userAgent || "");
+  setSt("READY", "");
+  addLine("KEX  app " + (m ? "PS4 browser" : "browser") + "  //  attempt " + window.__kexAttempt, "dim");
+
+  if (btn) {
+    btn.addEventListener("click", function () {
+      setSt("RUN", "run");
+      addLine("KEX  ROOT pressed - wait, do not close or reload", "warn");
+    });
+  }
+  window.addEventListener("error", function (e) {
+    addLine("JS-ERR  " + (e && e.message ? e.message : "error"), "bad");
+  });
+})();
+</script>
+
+</body>
 </html>
